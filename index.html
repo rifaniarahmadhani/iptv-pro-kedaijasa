@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080a0d"><title>Kedaijasa IPTV PRO</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="toast"></div>
+<button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <span aria-hidden="true">↑</span>
+</button>
+<div class="app">
+<header class="topbar">
+<button class="icon mobile-only" id="menuBtn">☰</button>
+<div class="brand"><img src="assets/kedaijasa-logo.jpg" alt="Logo Kedaijasa" class="brand-logo"><span>Kedaijasa <b>IPTV PRO</b></span></div>
+<div class="topnav">
+<button class="topbtn" id="epgBtn">▦ Panduan TV</button><button class="topbtn" id="manageBtn">☷ Kelola</button><button class="topbtn" id="favBtn">★ Favorit</button>
+<button class="topbtn" id="historyBtn">◷ Riwayat</button><button class="primary" id="addBtn">＋ Playlist</button>
+<button class="icon" id="settingsBtn">⚙</button>
+</div></header>
+<div class="layout">
+<div class="mobile-backdrop" id="mobileBackdrop"></div><aside class="sidebar" id="sidebar">
+<div class="side-search search-wrap">
+<span>⌕</span><input id="sideSearch" autocomplete="off" placeholder="Cari channel..."><button class="search-clear" id="sideSearchClear" type="button" aria-label="Hapus pencarian" title="Hapus">×</button><div class="suggestions" id="sideSuggestions"></div>
+</div>
+<div class="navgroup">
+<button class="nav active" data-view="all">⌂ <span>Semua Channel</span><em id="allCount">0</em></button>
+<button class="nav" data-view="favorites">★ <span>Favorit</span><em id="favCount">0</em></button>
+<button class="nav" data-view="history">◷ <span>Baru Ditonton</span><em id="historyCount">0</em></button>
+</div>
+<div class="side-title">DAFTAR PLAYLIST <div class="playlist-tools"><button id="sideAdd" title="Tambah playlist">＋</button><button id="removePlaylist" title="Hapus playlist" disabled>−</button></div></div>
+<div id="playlistList"></div>
+<div class="side-bottom">
+<button class="side-action" id="fileBtn">⇧ Impor M3U</button>
+<button class="side-action" id="urlBtn">↗ URL Playlist</button>
+<input id="fileInput" type="file" accept=".m3u,.m3u8,.txt" hidden>
+</div>
+<footer class="site-footer">
+      <div class="footer-line">
+        <span>c0de by <a href="https://wa.me/6281291073598" target="_blank" rel="noopener noreferrer">./rizal</a></span>
+        <span class="footer-sep">-</span>
+        <span>Project of <a href="https://kedaijasa.pages.dev/" target="_blank" rel="noopener noreferrer"> Kedaijasa Teknologi</a></span>
+      </div>
+      <div class="footer-sub">Kedaijasa IPTV PRO<span>© 2026</span></div>
+    </footer>
+</aside>
+<main class="main">
+<section class="hero">
+<div><div class="eyebrow">KEDAIJASA / PARTNER DIGITAL</div><h1>Televisi Anda.<br><span>Dengan cara Anda.</span></h1><p>Nikmati channel favorit Anda dalam satu ruang IPTV yang cepat, rapi, modern, dan mudah digunakan.</p></div>
+<div class="hero-stats"><div><b id="statChannels">0</b><small>CHANNEL</small></div><div><b id="statGroups">0</b><small>GRUP</small></div><div><b id="statFav">0</b><small>FAVORIT</small></div></div>
+</section>
+<section class="player-shell">
+<div class="player" id="player">
+<div class="native-player" id="nativePlayer">
+<video id="video" controls playsinline preload="metadata"></video>
+<div class="kedaijasa-watermark" aria-hidden="true">Kedaijasa IPTV</div>
+<div id="playerOverlay" class="player-overlay">
+  <div id="playerStatus" class="player-status">Siap memutar</div>
+  <button id="unmuteBtn" class="unmute-btn" hidden>🔊 Aktifkan Suara</button>
+  <button id="retryBtn" class="retry-btn" hidden>↻ Coba Lagi</button>
+</div>
+</div>
+<div class="player-empty" id="emptyPlayer"><div class="orb">▶</div><b>Pilih channel</b><span>Pilih channel dari daftar untuk mulai menonton.</span></div>
+<div class="player-info" id="playerInfo"><b id="playingName">Kedaijasa IPTV</b><span id="playingGroup"></span></div>
+<button class="pip" id="pipBtn">▣</button>
+</div>
+<div class="nowbar"><div><span class="live-dot"></span><span id="liveText">SIAP DIGUNAKAN</span></div><div id="streamUrl"></div></div>
+</section>
+<section class="toolbar"><div class="heading"><h2 id="sectionTitle">Semua Channel</h2><span id="count">0</span></div>
+<div class="filters"><label class="search search-wrap"><span>⌕</span><input id="search" autocomplete="off" placeholder="Cari channel..."><button class="search-clear" id="searchClear" type="button" aria-label="Hapus pencarian" title="Hapus">×</button><div class="suggestions" id="suggestions"></div></label><select id="group"><option value="">Semua grup</option></select><button class="icon" id="gridBtn">▦</button></div></section>
+<section id="channels" class="channels"></section>
+</main></div></div>
+
+<dialog id="playlistDialog"><form id="playlistForm"><div class="dialog-head"><div><small>PENGELOLA PLAYLIST</small><h3>Tambah playlist</h3></div><button type="button" class="close" onclick="playlistDialog.close()">×</button></div>
+<label>Nama <i>opsional</i><input id="pName" placeholder="Contoh: Playlist Kedaijasa"></label><label>M3U URL <i>opsional</i>
+  <input id="pUrl" type="url" inputmode="url" placeholder="https://example.com/playlist.m3u">
+  <div class="playlist-examples">
+    <div class="example-title">Contoh alamat playlist</div>
+    <button type="button" class="example-url" data-url="https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u">
+      <span class="rec-badge">RECOMMENDED</span>
+      <span>https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u</span>
+    </button>
+  </div>
+</label>
+<p class="hint">Untuk URL, server playlist harus mengizinkan CORS. File M3U dapat diimpor langsung dari perangkat.</p>
+<div class="dialog-actions"><button type="button" class="topbtn" onclick="playlistDialog.close()">Batal</button><button class="primary">Simpan Playlist</button></div></form></dialog>
+
+
+<dialog id="managerDialog">
+  <div class="dialog-head">
+    <div><small>PLAYLIST MANAGER</small><h3>Kelola Playlist</h3></div>
+    <button class="close" onclick="managerDialog.close()">×</button>
+  </div>
+  <div id="managerList" class="manager-list"></div>
+  <div class="dialog-actions">
+    <button class="topbtn" onclick="managerDialog.close()">Tutup</button>
+    <button class="primary" id="managerAdd">＋ Tambah Playlist</button>
+  </div>
+</dialog>
+
+<dialog id="settingsDialog"><div class="dialog-head"><div><small>KEDAIJASA IPTV PRO</small><h3>Pengaturan</h3></div><button class="close" onclick="settingsDialog.close()">×</button></div>
+<div class="setting"><div><b>Putar otomatis</b><span>Putar otomatis setelah memilih channel</span></div><input id="autoplay" type="checkbox" checked></div>
+<div class="setting"><div><b>Ingat channel terakhir</b><span>Kembalikan pilihan terakhir saat membuka kembali</span></div><input id="remember" type="checkbox" checked></div>
+<div class="setting"><div><b>Kartu ringkas</b><span>Tampilkan lebih banyak channel di layar</span></div><input id="compact" type="checkbox"></div>
+<div class="dialog-actions"><button class="primary" onclick="settingsDialog.close()">Selesai</button></div></dialog>
+
+<dialog id="epgDialog"><div class="dialog-head"><div><small>PANDUAN PROGRAM</small><h3>Panduan TV</h3></div><button class="close" onclick="epgDialog.close()">×</button></div><div id="epg" class="epg"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script src="assets/app.js"></script>
+<div id="floatingPlayer" class="floating-player" aria-label="Mini player">
+  <div class="floating-head">
+    <span id="floatingTitle">Kedaijasa IPTV</span>
+    <button id="floatingClose" type="button" aria-label="Tutup mini player">×</button>
+  </div>
+  <div id="floatingVideoHost"></div>
+</div>
+
+</body></html>
